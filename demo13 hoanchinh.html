@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Trắc nghiệm phong cách học — 30 câu</title>
+<style>
+  :root{
+    --bg: linear-gradient(180deg,#fbf9ff 0%, #fffaf6 100%);
+    --card:#ffffff;
+    --muted:#8b97a8;
+    --radius:14px;
+    --accentA:#b8dffc;
+    --accentB:#ffd6ea;
+    --accentC:#dfffe6;
+    --primary:#6b8cff;
+    --shadow: 0 16px 40px rgba(20,30,60,0.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background:var(--bg);
+    color:#102032;
+    -webkit-font-smoothing:antialiased;
+    padding:20px;
+  }
+
+  /* Layout */
+  .wrap { max-width:1200px; margin:12px auto; display:grid; grid-template-columns: 1fr 380px; gap:18px; align-items:start; }
+  @media(max-width:1000px){ .wrap{grid-template-columns:1fr} .side{order:2} }
+
+  .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+
+  /* Header & intro */
+  header.head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .logo{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--accentA),var(--accentB));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:20px;box-shadow:0 10px 30px rgba(107,140,255,0.12)}
+  h1{margin:0;font-size:20px}
+  .lead{margin-top:6px;color:var(--muted);font-size:13px}
+
+  /* Intro callout */
+  .intro{
+    padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid rgba(10,12,16,0.03);margin-bottom:12px;
+  }
+  .intro h2{margin:0 0 8px 0}
+  .intro p{margin:0;color:var(--muted)}
+
+  /* Progress */
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;margin-bottom:8px;gap:12px}
+  .counter{font-weight:800}
+  .progress{flex:1;height:12px;background:linear-gradient(90deg,#f1f6ff,#fff6f6);border-radius:999px;overflow:hidden;margin-left:12px;margin-right:12px}
+  .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7aa3ff,#ffd1e3);transition:width .28s ease}
+
+  /* Questions */
+  .questions{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .q{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid rgba(10,12,16,0.03);transition:transform .12s,box-shadow .12s}
+  .q:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,30,60,0.04)}
+  .qhead{display:flex;gap:12px;align-items:flex-start}
+  .qnum{min-width:52px;height:52px;border-radius:10px;background:linear-gradient(180deg,#eef8ff,#f6fff4);display:flex;align-items:center;justify-content:center;font-weight:900;color:#2c6fb0}
+  .qtext{font-weight:700}
+  .qhint{font-size:12px;color:var(--muted);margin-top:6px}
+
+  .likert{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .likert label{
+    flex:1 1 78px;min-width:64px;padding:10px;border-radius:10px;text-align:center;background:#fafbff;border:1px dashed rgba(20,30,60,0.04);cursor:pointer;user-select:none;font-weight:700;transition:all .12s;
+  }
+  .likert input{display:none}
+  .likert label:hover{transform:translateY(-6px);box-shadow:0 8px 18px rgba(20,30,60,0.05)}
+  .likert label.selected{background:linear-gradient(90deg,#cfe9ff,#ffd6ea);color:#122034;border:1px solid rgba(107,140,255,0.18)}
+
+  .controls{display:flex;gap:8px;align-items:center;margin-top:14px}
+  .btn{padding:10px 14px;border-radius:12px;border:none;background:var(--primary);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(107,140,255,0.12)}
+  .btn.ghost{background:transparent;border:1px solid rgba(20,30,60,0.06);color:var(--primary)}
+  .small{padding:8px 10px;font-size:13px;border-radius:10px}
+
+  /* side */
+  .side .card{padding:14px}
+  .mini{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfcff);margin-bottom:8px}
+  .mini .label{font-weight:800}
+
+  /* result page */
+  .resultPage{display:none;padding:30px;max-width:1000px;margin:0 auto}
+  .resultHeader{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+  .resultBadge{width:120px;height:120px;border-radius:18px;background:linear-gradient(135deg,var(--accentA),var(--accentC));display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;font-weight:900}
+  .resultTitle{font-size:20px;font-weight:900}
+  .resultDesc{color:var(--muted);margin-top:8px}
+
+  .groupCard{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px;border-radius:12px;background:#fff;border:1px solid rgba(10,12,16,0.03)}
+  .groupLeft{min-width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;padding:8px;border-radius:10px}
+  .groupContent{flex:1}
+
+  .methodItem{padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfcff);margin-top:10px}
+
+  /* palette by group */
+  .g-logic{background:linear-gradient(180deg,#dff0ff,#cfe9ff);color:#0b3a66}
+  .g-memory{background:linear-gradient(180deg,#f3eaff,#ead9ff);color:#3d1566}
+  .g-time{background:linear-gradient(180deg,#fff8e6,#fff3d1);color:#6b4b00}
+  .g-creative{background:linear-gradient(180deg,#ffe6f0,#ffd3ea);color:#7d2847}
+  .g-social{background:linear-gradient(180deg,#eaffef,#d6ffe6);color:#0e5c2b}
+  .g-practical{background:linear-gradient(180deg,#fff0e6,#ffe7d0);color:#5a2d00}
+  .g-motivation{background:linear-gradient(180deg,#ffe9e9,#ffdcdc);color:#5b0000}
+
+  .footer-note{margin-top:12px;font-size:13px;color:var(--muted)}
+
+  @media(max-width:980px){
+    .resultHeader{flex-direction:column;align-items:stretch}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="quizWrap">
+  <!-- LEFT: Quiz -->
+  <main class="card" aria-live="polite">
+    <header class="head">
+      <div class="logo">Học</div>
+      <div>
+        <h1>Trắc nghiệm phương pháp học — 30 câu</h1>
+        <div class="lead">Mục tiêu: Giúp bạn nhận ra phong cách học & gợi ý phương pháp phù hợp để học chủ động, có mục tiêu — không còn "vô thức" nữa.</div>
+      </div>
+    </header>
+
+    <div class="intro">
+      <h2>Bạn đang tìm gì?</h2>
+      <p class="lead">Bài test này giúp phân loại phong cách học của bạn thành 7 nhóm (Logic, Ghi nhớ, Quản lý thời gian, Sáng tạo, Hướng ngoại, Thực tế, Cần động lực). Hãy trả lời trung thực — kết quả sẽ hiển thị nhóm phù hợp & các phương pháp được khuyến nghị kèm mô tả thực tế.</p>
+    </div>
+
+    <div class="meta">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="counter" id="answeredCount">Đã trả lời 0/30</div>
+        <div style="font-size:13px;color:var(--muted)">• Dùng phím 1–5 để điền nhanh</div>
+      </div>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+
+    <div class="questions" id="questions"></div>
+
+    <div class="controls">
+      <button class="btn ghost" id="resetBtn">Làm lại</button>
+      <label style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <input type="checkbox" id="showDetails"> <span style="font-size:13px;color:var(--muted)">Xem điểm chi tiết</span>
+      </label>
+      <button class="btn" id="submitBtn">Nộp bài & Xem kết quả</button>
+    </div>
+
+    <div class="footer-note">Gợi ý: trả lời trung thực. Kết quả dùng điểm trung bình có trọng số + điều chỉnh độ hỗ trợ (support) để tránh sai lệch khi một vài câu lệch.</div>
+  </main>
+
+  <!-- RIGHT: Side -->
+  <aside class="side card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:13px;color:var(--muted)">Thời gian</div>
+        <div id="nowTime" style="font-weight:800"></div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;color:var(--muted)">Trọng số chung</div>
+        <div style="margin-top:6px"><input id="globalWeight" type="number" value="1" step="0.1" min="0" style="width:86px;padding:8px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <div style="font-weight:800">Tóm tắt nhanh</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px">Bật "Xem điểm chi tiết" để hiện điểm trung bình (1–5) cho từng nhóm.</div>
+
+      <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="mini"><div class="label">🧠 Logic</div><div id="sumLogic" class="muted">—</div></div>
+        <div class="mini"><div class="label">📚 Ghi nhớ</div><div id="sumMemory" class="muted">—</div></div>
+        <div class="mini"><div class="label">⏳ Quản lý thời gian</div><div id="sumTime" class="muted">—</div></div>
+        <div class="mini"><div class="label">🎨 Sáng tạo</div><div id="sumCreative" class="muted">—</div></div>
+        <div class="mini"><div class="label">👥 Hướng ngoại</div><div id="sumSocial" class="muted">—</div></div>
+        <div class="mini"><div class="label">🔧 Thực tế</div><div id="sumPractical" class="muted">—</div></div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn ghost small" id="downloadBtn" disabled>Tải .txt</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <div style="font-weight:800">Gợi ý</div>
+      <div style="margin-top:6px;font-size:13px;color:var(--muted)">Kết quả hiển thị 1 hoặc nhiều nhóm nếu đồng hạng. Chúng tôi tính điểm chuẩn hóa và có cơ chế giảm ảnh hưởng khi một nhóm có ít dữ liệu.</div>
+    </div>
+  </aside>
+</div>
+
+<!-- Full result page (replace quiz when showing results) -->
+<div class="resultPage card" id="resultPage" style="display:none">
+  <div class="resultHeader">
+    <div class="resultBadge" id="resultBadge">🧠</div>
+    <div>
+      <div class="resultTitle" id="resultTitle">Nhóm phù hợp: ...</div>
+      <div class="resultDesc" id="resultIntro">Mô tả ngắn về phong cách...</div>
+      <div style="margin-top:8px;color:var(--muted)" id="resultMeta">Hiển thị nhóm chính + gợi ý phương pháp. Bạn có thể tải kết quả hoặc làm lại.</div>
+    </div>
+  </div>
+
+  <div id="resultGroupsArea"></div>
+
+  <div style="margin-top:18px;display:flex;gap:10px;justify-content:flex-end">
+    <button class="btn ghost" id="backBtn">Làm lại</button>
+    <button class="btn" id="downloadResultBtn">Tải .txt</button>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================== */
+/* Group metadata: longer MBTI-like descriptions + methods */
+const GROUP_META = {
+  logic: {
+    label:'Logic — Hệ thống', emoji:'🧠', slogan:'Chiến lược gia học tập',
+    longDesc:`Bạn đề cao cấu trúc, kế hoạch và trình tự khi học. Trước khi bắt tay vào chi tiết, bạn thường muốn nắm tổng quan và xác định các bước tiếp theo. Bạn cảm thấy an tâm khi mọi thứ đều có hệ thống — từ ghi chú đến cách ôn luyện. Khi có một lộ trình rõ ràng, bạn tiến bộ nhanh và ít bị rối trước khối lượng lớn kiến thức.`,
+    extra:`Điểm mạnh: phân tích, lập kế hoạch, sắp xếp logic. Thử thách: có thể quá cứng nhắc nếu gặp tài liệu rối.`,
+    methods:[
+      {name:'SQ3R', desc:'Survey → Question → Read → Recite → Review: đọc hiểu có cấu trúc.'},
+      {name:'PQ4R', desc:'Preview, Question, Read, Reflect, Recite, Review: tốt cho liên hệ & mở rộng.'},
+      {name:'Cornell Note-Taking', desc:'Ghi chú ngay ngắn, dễ ôn lại.'},
+      {name:'Summarizing', desc:'Tóm tắt bằng lời để kiểm tra hiểu.'}
+    ]
+  },
+  memory: {
+    label:'Ghi nhớ — Ôn tập', emoji:'📚', slogan:'Người ôn luyện',
+    longDesc:`Bạn tin vào sức mạnh của lặp lại — ôn tập có hệ thống giúp bạn nắm vững kiến thức. Bạn hay tạo flashcard, tự kiểm tra và phân tầng nội dung. Với bạn, việc đảm bảo “nhớ lâu” quan trọng hơn việc đọc qua cho có. Khi xây dựng hệ thống ôn tập hiệu quả, bạn có thể ghi nhớ lớn lượng thông tin một cách bền vững.`,
+    extra:`Điểm mạnh: ghi nhớ sâu, hệ thống ôn. Thử thách: dễ tốn thời gian nếu không có phương pháp đúng.`,
+    methods:[
+      {name:'Active Recall', desc:'Tự kiểm tra: nhớ tốt hơn là đọc đi đọc lại.'},
+      {name:'Spaced Repetition', desc:'Ôn cách quãng giúp lưu trữ dài hạn.'},
+      {name:'Leitner System', desc:'Flashcard phân tầng theo mức độ quên.'},
+      {name:'Mnemonics', desc:'Mẹo nhớ qua hình ảnh/câu chuyện.'},
+      {name:'KPR', desc:'Chia nhỏ + phần thưởng để duy trì đều.'}
+    ]
+  },
+  time: {
+    label:'Dễ xao nhãng — Quản lý thời gian', emoji:'⏳', slogan:'Chuyên gia deadline',
+    longDesc:`Bạn có nhiều năng lượng nhưng lại dễ mất nhịp nếu không có khung thời gian rõ ràng. Chiến lược chia nhỏ phiên, ưu tiên nhiệm vụ và đặt deadline ngắn sẽ giúp bạn giữ tốc độ. Khi có hệ thống quản lý thời gian, bạn có thể hoàn thành nhiều hơn mà không bị quá tải.`,
+    extra:`Điểm mạnh: năng động, thích thay đổi. Thử thách: khó giữ tập trung lâu.`,
+    methods:[
+      {name:'Pomodoro', desc:'Phiên học + nghỉ ngắn để tăng tập trung.'},
+      {name:'Pareto 80/20', desc:'Tập trung vào 20% đem lại 80% kết quả.'},
+      {name:'Interleaving', desc:'Xen kẽ các chủ đề để tăng khả năng áp dụng.'}
+    ]
+  },
+  creative: {
+    label:'Sáng tạo — Trực quan', emoji:'🎨', slogan:'Nghệ sĩ tri thức',
+    longDesc:`Bạn tiếp thu tốt qua hình ảnh, màu sắc và cách trình bày sinh động. Biến kiến thức thành sơ đồ, infographic hay doodle giúp bạn nhìn thấy mối quan hệ và ghi nhớ lâu. Học với bạn là một hành trình sáng tạo — không chỉ đúng/sai mà còn là cách trình bày nội dung.`,
+    extra:`Điểm mạnh: trực quan, kết nối ý tưởng. Thử thách: đôi khi thiếu hệ thống nếu chỉ chăm vẻ ngoài.`,
+    methods:[
+      {name:'Mind Mapping', desc:'Sơ đồ tư duy giúp kết nối ý chính.'},
+      {name:'Dual Coding', desc:'Kết hợp hình ảnh với chữ để tăng nhớ.'},
+      {name:'Creative Note-taking', desc:'Ghi chú màu, biểu tượng: giúp quét thông tin nhanh.'},
+      {name:'Visual–Auditory', desc:'Dùng video + audio để đa dạng kênh tiếp nhận.'}
+    ]
+  },
+  social: {
+    label:'Hướng ngoại — Tương tác', emoji:'👥', slogan:'Người kết nối',
+    longDesc:`Bạn học tốt khi trao đổi với người khác. Thảo luận, giảng lại hoặc làm nhóm giúp bạn kiểm tra hiểu và tiếp nhận góc nhìn mới. Học tập với xã hội, phản hồi và tương tác chính là nhiên liệu cho bạn.`,
+    extra:`Điểm mạnh: truyền đạt, hợp tác. Thử thách: có khi phụ thuộc quá nhiều vào người khác.`,
+    methods:[
+      {name:'Group Study', desc:'Trao đổi, tranh luận giúp làm rõ ý.'},
+      {name:'Learning by Teaching', desc:'Dạy lại để củng cố hiểu.'},
+      {name:'Feynman Technique', desc:'Giải thích đơn giản để phát hiện lỗ hổng hiểu.'},
+      {name:'Role-Play', desc:'Giả lập để luyện kỹ năng thực tế.'}
+    ]
+  },
+  practical: {
+    label:'Thực tế — Trải nghiệm', emoji:'🔧', slogan:'Học bằng tay, nhớ bằng tim',
+    longDesc:`Bạn học bằng hành động: làm thực nghiệm, dự án, case study. Lý thuyết với bạn phải được thử nghiệm để thấm vào đầu. Bạn tiến bộ rõ rệt khi thấy kết quả trực tiếp từ nỗ lực học.`,
+    extra:`Điểm mạnh: ứng dụng, thực hành. Thử thách: có khi thiếu lý thuyết nền tảng.`,
+    methods:[
+      {name:'Learning by Doing', desc:'Làm thử, dự án, thí nghiệm để hiểu sâu.'},
+      {name:'Case Study', desc:'Phân tích tình huống thực tế, áp dụng lý thuyết.'}
+    ]
+  },
+  motivation: {
+    label:'Cần động lực', emoji:'🔥', slogan:'Người cần lửa',
+    longDesc:`Bạn cần yếu tố kích thích từ ngoài (deadline, phần thưởng, môi trường) để khởi động và duy trì việc học. Khi có động lực phù hợp, bạn làm việc hiệu quả và bền bỉ. Thiết kế hệ thống nhỏ với thưởng/nhắc sẽ giúp bạn vượt qua trì hoãn.`,
+    extra:`Điểm mạnh: bùng nổ khi có cảm hứng. Thử thách: dễ trì hoãn khi thiếu kích thích.`,
+    methods:[
+      {name:'Highlighting & Color-Coding', desc:'Tô màu tạo sự trực quan & hứng thú.'},
+      {name:'Motivational Quotes', desc:'Câu nói truyền cảm hứng giúp khởi động.'},
+      {name:'KPR', desc:'Chia nhỏ + phần thưởng để duy trì thói quen.'}
+    ]
+  }
+};
+
+/* ========== QUESTIONS: 30 with mapping (group + weight) ========== */
+const QUESTIONS = [
+  // A: Thói quen & cách học (1-8) - expanded
+  {text:'Khi nhận chương mới, bạn thường xem lướt tiêu đề/mục lục trước khi đọc kỹ.', map:[{g:'logic',w:1}]},
+  {text:'Khi đọc, bạn tự đặt câu hỏi để tìm lời giải (tự vấn).', map:[{g:'logic',w:1}]},
+  {text:'Sau khi học, bạn tóm tắt bằng lời hoặc viết lại bằng ngôn từ của mình.', map:[{g:'logic',w:0.7},{g:'memory',w:0.9}]},
+  {text:'Ghi chép của bạn dùng màu, ký hiệu, hình vẽ để nhắc trí nhớ.', map:[{g:'creative',w:1}]},
+  {text:'Bạn học theo phiên ngắn có nghỉ (ví dụ Pomodoro).', map:[{g:'time',w:1}]},
+  {text:'Trước khi ngủ, bạn hay thử nhớ lại nội dung vừa học.', map:[{g:'memory',w:1}]},
+  {text:'Bạn thường lập danh sách việc/ghi rõ mục tiêu cho buổi học.', map:[{g:'logic',w:0.8},{g:'time',w:0.6}]},
+  {text:'Bạn thích học bằng video hoặc minh họa động.', map:[{g:'creative',w:0.9}]},
+
+  // B: Ghi nhớ & ôn tập (9-16)
+  {text:'Bạn thử nhớ lại mà không nhìn tài liệu (self-test).', map:[{g:'memory',w:1}]},
+  {text:'Bạn ôn lại theo chu kỳ (1 ngày, 1 tuần, 1 tháng...).', map:[{g:'memory',w:1}]},
+  {text:'Bạn dùng flashcard hoặc app ôn tập để hệ thống hóa.', map:[{g:'memory',w:1}]},
+  {text:'Bạn biến khái niệm khó thành câu chuyện/hình ảnh/ẩn dụ.', map:[{g:'memory',w:0.6},{g:'creative',w:0.9}]},
+  {text:'Bạn tự kiểm tra/quiz bản thân sau mỗi buổi học.', map:[{g:'memory',w:1}]},
+  {text:'Bạn hay highlight/sắp xếp nội dung bằng màu để dễ quét lại.', map:[{g:'memory',w:0.6},{g:'motivation',w:0.6}]},
+  {text:'Bạn ghi chép công thức/luồng xử lý theo bảng, flowchart.', map:[{g:'logic',w:0.8},{g:'memory',w:0.6}]},
+  {text:'Bạn thường tìm ví dụ thực tế để hiểu khái niệm.', map:[{g:'practical',w:0.9},{g:'creative',w:0.5}]},
+
+  // C: Tính cách khi học (17-24)
+  {text:'Bạn thường làm bài tập một mình để tự kiểm chứng năng lực.', map:[{g:'logic',w:0.8},{g:'memory',w:0.6}]},
+  {text:'Trong nhóm, bạn thích giảng lại/giải thích cho người khác.', map:[{g:'social',w:1}]},
+  {text:'Bạn dùng nhập vai/giả lập tình huống để luyện kỹ năng.', map:[{g:'social',w:1},{g:'practical',w:0.6}]},
+  {text:'Bạn học tốt nhất khi được làm thử trực tiếp (lab/project).', map:[{g:'practical',w:1}]},
+  {text:'Bạn cần deadline hoặc đối tác để duy trì tiến độ.', map:[{g:'motivation',w:1}]},
+  {text:'Bạn thường thử dạy người khác để kiểm tra hiểu biết bản thân.', map:[{g:'social',w:0.9},{g:'memory',w:0.6}]},
+  {text:'Bạn thử nhiều cách ghi chú/phương pháp để tìm kiểu phù hợp.', map:[{g:'creative',w:0.8},{g:'time',w:0.4}]},
+  {text:'Bạn dễ bị xao nhãng nếu học quá một lúc và không nghỉ.', map:[{g:'time',w:1}]},
+
+  // D: Ứng dụng & trải nghiệm (25-30)
+  {text:'Bạn thích học qua ví dụ thực tế và case study.', map:[{g:'practical',w:1}]},
+  {text:'Bạn cảm thấy nhớ lâu hơn khi tự làm/mô phỏng bài tập.', map:[{g:'practical',w:0.9}]},
+  {text:'Bạn dùng công cụ/ứng dụng để nhắc nhở & tuân thủ lịch học.', map:[{g:'time',w:1},{g:'motivation',w:0.6}]},
+  {text:'Bạn hay dùng mẹo nhớ hoặc các câu chuyện để ghi nhớ.', map:[{g:'memory',w:0.8},{g:'creative',w:0.4}]},
+  {text:'Bạn thích học khi có người đồng hành, thảo luận trực tiếp.', map:[{g:'social',w:1}]},
+  {text:'Bạn thường đặt mục tiêu nhỏ hàng ngày/tuần để duy trì thói quen.', map:[{g:'motivation',w:0.9},{g:'logic',w:0.4}]}
+];
+
+const KEYS = ['logic','memory','time','creative','social','practical','motivation'];
+
+/* ========== STATE ========= */
+let answers = new Array(QUESTIONS.length).fill(null);
+
+/* ========== DOM refs ========= */
+const questionsRoot = document.getElementById('questions');
+const answeredCountEl = document.getElementById('answeredCount');
+const progressBarEl = document.getElementById('progressBar');
+const nowTimeEl = document.getElementById('nowTime');
+const globalWeightEl = document.getElementById('globalWeight');
+const showDetailsEl = document.getElementById('showDetails');
+const downloadBtn = document.getElementById('downloadBtn');
+
+const sumEls = {
+  logic: document.getElementById('sumLogic'),
+  memory: document.getElementById('sumMemory'),
+  time: document.getElementById('sumTime'),
+  creative: document.getElementById('sumCreative'),
+  social: document.getElementById('sumSocial'),
+  practical: document.getElementById('sumPractical')
+};
+
+const quizWrap = document.getElementById('quizWrap');
+const resultPage = document.getElementById('resultPage');
+const resultBadge = document.getElementById('resultBadge');
+const resultTitle = document.getElementById('resultTitle');
+const resultIntro = document.getElementById('resultIntro');
+const resultGroupsArea = document.getElementById('resultGroupsArea');
+const downloadResultBtn = document.getElementById('downloadResultBtn');
+const backBtn = document.getElementById('backBtn');
+
+/* helper: now time */
+function setNow(){ nowTimeEl.textContent = new Date().toLocaleString('vi-VN'); }
+setNow(); setInterval(setNow,60*1000);
+
+/* ===== Render questions ===== */
+function renderAll(){
+  questionsRoot.innerHTML = '';
+  QUESTIONS.forEach((q, idx) => {
+    const qEl = document.createElement('div');
+    qEl.className = 'q';
+    qEl.dataset.idx = idx;
+    qEl.innerHTML = `
+      <div class="qhead">
+        <div class="qnum">${idx+1}</div>
+        <div style="flex:1">
+          <div class="qtext">${q.text}</div>
+          <div class="qhint">${idx<8?'Phần A — Thói quen & cách học': idx<16?'Phần B — Ghi nhớ & ôn tập': idx<24?'Phần C — Tính cách khi học':'Phần D — Ứng dụng & trải nghiệm'}</div>
+          <div class="likert" role="radiogroup" aria-label="Câu ${idx+1}">
+            ${[1,2,3,4,5].map(v => `<label data-idx="${idx}" data-val="${v}" class="${answers[idx]===v?'selected':''}"><input type="radio" name="q${idx}" value="${v}" ${answers[idx]===v?'checked':''} /><div style="font-size:13px">${v}</div><div style="font-size:11px;color:var(--muted)">${likertLabel(v)}</div></label>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    questionsRoot.appendChild(qEl);
+  });
+
+  // attach click listeners
+  document.querySelectorAll('.likert label').forEach(l => {
+    l.addEventListener('click', () => {
+      const idx = Number(l.dataset.idx);
+      const val = Number(l.dataset.val);
+      answers[idx] = val;
+      const parent = l.parentElement;
+      parent.querySelectorAll('label').forEach(ll => ll.classList.remove('selected'));
+      l.classList.add('selected');
+      // mark radio checked (for keyboard compatibility)
+      const input = l.querySelector('input');
+      if(input) input.checked = true;
+      updateProgress();
+      if(showDetailsEl.checked) computeAndShowSums();
+    });
+  });
+
+  updateProgress();
+}
+
+function likertLabel(v){
+  switch(v){
+    case 1: return 'Không bao giờ';
+    case 2: return 'Hiếm khi';
+    case 3: return 'Thỉnh thoảng';
+    case 4: return 'Thường';
+    case 5: return 'Luôn luôn';
+    default: return v;
+  }
+}
+
+/* ===== Progress ===== */
+function updateProgress(){
+  const answered = answers.filter(a => a !== null).length;
+  answeredCountEl.textContent = `Đã trả lời ${answered}/${QUESTIONS.length}`;
+  progressBarEl.style.width = `${Math.round(answered/QUESTIONS.length*100)}%`;
+}
+
+/* ===== Scoring (mean + support-adjusted) ===== */
+function computeScores(){
+  const weightGlobal = parseFloat(globalWeightEl.value) || 1;
+  const totals = {}; // sum(ans*weight)
+  const weightSums = {}; // sum(weights)
+  KEYS.forEach(k => { totals[k]=0; weightSums[k]=0; });
+
+  QUESTIONS.forEach((q, idx) => {
+    const ans = answers[idx];
+    if(ans === null) return;
+    q.map.forEach(m => {
+      const g = m.g;
+      const w = (typeof m.w === 'number' ? m.w : 1) * weightGlobal;
+      totals[g] = (totals[g] || 0) + ans * w;
+      weightSums[g] = (weightSums[g] || 0) + w;
+    });
+  });
+
+  const means = {};
+  KEYS.forEach(k => { means[k] = weightSums[k] > 0 ? (totals[k] / weightSums[k]) : 0; });
+
+  // support ratio = weightSums[k] / maxWeightSums
+  const maxSupport = Math.max(...Object.values(weightSums));
+  const support = {};
+  KEYS.forEach(k => { support[k] = maxSupport > 0 ? (weightSums[k] / maxSupport) : 0; });
+
+  // combine: final = mean * (base + scale * support)
+  // base ensures groups with low support still have some weight.
+  const base = 0.6, scale = 0.4; // tuned: base 60%, support up to +40%
+  const finalScores = {};
+  KEYS.forEach(k => {
+    finalScores[k] = means[k] * (base + scale * support[k]);
+  });
+
+  return { totals, weightSums, means, support, finalScores };
+}
+
+/* show side sums */
+function computeAndShowSums(){
+  const {means} = computeScores();
+  sumEls.logic.textContent = means.logic ? (Math.round(means.logic*100)/100) : '—';
+  sumEls.memory.textContent = means.memory ? (Math.round(means.memory*100)/100) : '—';
+  sumEls.time.textContent = means.time ? (Math.round(means.time*100)/100) : '—';
+  sumEls.creative.textContent = means.creative ? (Math.round(means.creative*100)/100) : '—';
+  sumEls.social.textContent = means.social ? (Math.round(means.social*100)/100) : '—';
+  sumEls.practical.textContent = means.practical ? (Math.round(means.practical*100)/100) : '—';
+}
+function clearSums(){ Object.values(sumEls).forEach(el => el.textContent = '—'); }
+
+/* frequency used for tie-break fallback */
+const GROUP_FREQ = (() => {
+  const f = {}; KEYS.forEach(k => f[k]=0);
+  QUESTIONS.forEach(q => q.map.forEach(m => { if(f[m.g] !== undefined) f[m.g] += 1; }));
+  return f;
+})();
+
+/* get top groups by finalScores; tie epsilon */
+function getTopGroups(){
+  const {means, finalScores} = computeScores();
+  const arr = KEYS.map(k => ({ k, mean: means[k] || 0, final: finalScores[k] || 0 }));
+  arr.sort((a,b) => {
+    if(Math.abs(b.final - a.final) > 1e-6) return b.final - a.final;
+    // fallback by raw mean or frequency
+    if(Math.abs(b.mean - a.mean) > 1e-6) return b.mean - a.mean;
+    return (GROUP_FREQ[b.k] || 0) - (GROUP_FREQ[a.k] || 0);
+  });
+  const topFinal = arr[0].final;
+  const epsilon = 0.03; // ~3% tolerance
+  const tops = arr.filter(x => Math.abs(x.final - topFinal) <= epsilon).map(x => x.k);
+  return { tops, arr };
+}
+
+/* ===== Render result page ===== */
+function showResultPage(){
+  // validate
+  const missing = answers.reduce((acc,a,i) => a===null ? acc.concat(i+1) : acc, []);
+  if(missing.length){
+    alert(`Bạn chưa trả lời hết. Còn câu: ${missing.join(', ')}`);
+    const first = document.querySelector(`.q[data-idx="${missing[0]-1}"]`);
+    if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const {tops, arr} = getTopGroups();
+  // prepare header
+  const main = tops[0];
+  const meta = GROUP_META[main];
+  resultBadge.textContent = meta.emoji;
+  resultTitle.textContent = `${meta.label}`;
+  resultIntro.textContent = `${meta.longDesc}`;
+
+  // prepare groups area — show each top group with long desc + strengths + methods
+  resultGroupsArea.innerHTML = '';
+  tops.forEach(k => {
+    const g = GROUP_META[k];
+    const card = document.createElement('div');
+    card.className = 'groupCard';
+    card.innerHTML = `
+      <div class="groupLeft ${g.label ? ('g-' + k) : ''}" style="border-radius:12px;padding:12px">
+        <div style="font-size:26px">${g.emoji}</div>
+        <div style="font-weight:900;margin-top:6px;text-align:center">${g.label.split(' — ')[0]}</div>
+      </div>
+      <div class="groupContent">
+        <div style="font-weight:800">${g.label}</div>
+        <div style="margin-top:8px;color:var(--muted)">${g.longDesc}</div>
+        <div style="margin-top:10px;font-weight:800">Điểm mạnh & gợi ý</div>
+        <div style="color:var(--muted);margin-top:6px">${g.extra}</div>
+        <div style="margin-top:10px;font-weight:800">Phương pháp đề xuất</div>
+      </div>
+    `;
+    // append methods to groupContent
+    const methodsWrap = document.createElement('div');
+    methodsWrap.style.marginTop = '8px';
+    g.methods.forEach(m => {
+      const mi = document.createElement('div'); mi.className = 'methodItem';
+      mi.innerHTML = `<strong>${m.name}</strong> — <span style="color:var(--muted)">${m.desc}</span>`;
+      methodsWrap.appendChild(mi);
+    });
+    card.querySelector('.groupContent').appendChild(methodsWrap);
+    resultGroupsArea.appendChild(card);
+  });
+
+  // Optionally show ranked list of all groups with final scores (for transparency)
+  const {arr: ranked} = getTopGroups();
+  const ranking = document.createElement('div');
+  ranking.style.marginTop = '18px';
+  ranking.innerHTML = '<div style="font-weight:800;margin-bottom:8px">Bảng xếp hạng (mức phù hợp)</div>';
+  ranked.forEach(r => {
+    // find mean and final
+    const {means, finalScores} = computeScores();
+    const mean = Math.round((means[r.k]||0)*100)/100;
+    const final = Math.round((finalScores[r.k]||0)*100)/100;
+    const line = document.createElement('div');
+    line.style.display='flex'; line.style.justifyContent='space-between'; line.style.padding='8px 0';
+    line.innerHTML = `<div style="font-weight:700">${GROUP_META[r.k].emoji} ${GROUP_META[r.k].label}</div><div style="color:var(--muted)">score: ${final} (mean ${mean})</div>`;
+    ranking.appendChild(line);
+  });
+  resultGroupsArea.appendChild(ranking);
+
+  // hide quiz, show result page
+  document.getElementById('quizWrap').style.display = 'none';
+  resultPage.style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+  // enable downloads
+  downloadBtn.disabled = false;
+}
+
+/* download .txt of result */
+function downloadResults(){
+  const {tops, arr} = getTopGroups();
+  const now = new Date().toLocaleString('vi-VN');
+  const lines = [];
+  lines.push('KẾT QUẢ TRẮC NGHIỆM PHONG CÁCH HỌC');
+  lines.push('Thời gian: ' + now);
+  lines.push('');
+  lines.push('Nhóm phù hợp:');
+  tops.forEach(k => lines.push('- ' + GROUP_META[k].label + ' — ' + GROUP_META[k].slogan));
+  lines.push('');
+  lines.push('Phương pháp gợi ý:');
+  const combined = [];
+  tops.forEach(k => (GROUP_META[k].methods || []).forEach(m => { if(!combined.find(x=>x.name===m.name)) combined.push(m); }));
+  combined.forEach(m => lines.push(' - ' + m.name + ' — ' + m.desc));
+  lines.push('');
+  lines.push('Câu trả lời (1..5):');
+  QUESTIONS.forEach((q,i) => lines.push(`Q${i+1}: ${answers[i]} — ${q.text}`));
+
+  const blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `kq_phongcachhoc_${(new Date()).toISOString().replace(/[:.]/g,'-')}.txt`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+}
+
+/* reset all */
+function resetAll(){
+  if(!confirm('Bạn muốn làm lại toàn bộ?')) return;
+  answers = new Array(QUESTIONS.length).fill(null);
+  renderAll();
+  clearSums();
+  // show quiz (in case on result)
+  document.getElementById('quizWrap').style.display = 'grid';
+  resultPage.style.display = 'none';
+  downloadBtn.disabled = true;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* keyboard helper */
+document.addEventListener('keydown', (e) => {
+  if(['1','2','3','4','5'].includes(e.key)){
+    let idx = answers.findIndex(a => a === null);
+    if(idx === -1) idx = 0;
+    answers[idx] = Number(e.key);
+    const qEl = document.querySelector(`.q[data-idx="${idx}"]`);
+    if(qEl){
+      qEl.querySelectorAll('.likert label').forEach(l => l.classList.toggle('selected', l.dataset.val === e.key));
+      const input = qEl.querySelector(`input[name="q${idx}"][value="${e.key}"]`);
+      if(input) input.checked = true;
+    }
+    updateProgress();
+    if(showDetailsEl.checked) computeAndShowSums();
+  }
+});
+
+/* Event wiring */
+document.getElementById('submitBtn').addEventListener('click', showResultPage);
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+downloadBtn.addEventListener('click', downloadResults);
+downloadResultBtn.addEventListener('click', downloadResults);
+backBtn.addEventListener('click', resetAll);
+showDetailsEl.addEventListener('change', ()=> showDetailsEl.checked ? computeAndShowSums() : clearSums());
+globalWeightEl.addEventListener('change', ()=> { if(showDetailsEl.checked) computeAndShowSums(); });
+
+/* init */
+renderAll();
+clearSums();
+updateProgress();
+
+</script>
+</body>
+</html>
+
